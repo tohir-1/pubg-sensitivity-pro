@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qurilmalar — PUBG SENSITIVITY PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo"><span>PUBG SENSITIVITY PRO</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Bosh sahifa</a></li>
+        <li><a href="generator.html">Generator</a></li>
+        <li><a href="players.html">Pro O'yinchilar</a></li>
+        <li><a href="devices.html" class="active">Qurilmalar</a></li>
+        <li><a href="community.html">Jamiyat</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="page-header">
+    <div class="container"><h1>Qurilmalar bazasi</h1><p>Mashhur telefonlar va ularning tavsiya etilgan PUBG FPS variantlari.</p></div>
+  </div>
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="grid grid-3" id="devicesList"></div>
+    </div>
+  </section>
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>© 2026 PUBG Sensitivity Pro</p><p class="disclaimer">Mustaqil norasmiy fan loyihasi.</p></div></div></footer>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const devices = PSP.get('devices', []);
+    document.getElementById('devicesList').innerHTML = devices.map(d => `
+      <div class="card">
+        <h3>${d.name}</h3>
+        <p class="text-muted">${d.brand} • ${d.screen || ''}</p>
+        <div class="tags mt-2">
+          <span class="tag">${d.refresh || '?'} Hz</span>
+          ${(d.fps||[]).map(f => `<span class="tag">${f} FPS</span>`).join('')}
+        </div>
+        <a href="generator.html" class="btn btn-secondary btn-sm mt-2 w-full">Bu qurilma uchun generatsiya</a>
+      </div>
+    `).join('') || '<p class="text-muted">Qurilmalar yo\'q. Admin panel orqali qo\'shing.</p>';
+  </script>
+</body>
+</html>

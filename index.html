@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUBG SENSITIVITY PRO — Mukammal sezgirligingizni toping</title>
+  <meta name="description" content="PUBG Mobile uchun mustaqil sezgirlik platformasi. Smart generator, pro o'yinchilar sozlamalari, qurilmalar bazasi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar — LOGOTIP O'ZGARMAYDI -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span>PUBG SENSITIVITY PRO</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Bosh sahifa</a></li>
+        <li><a href="pages/generator.html">Generator</a></li>
+        <li><a href="pages/players.html">Pro O'yinchilar</a></li>
+        <li><a href="pages/devices.html">Qurilmalar</a></li>
+        <li><a href="pages/community.html">Jamiyat</a></li>
+        <li><a href="pages/about.html">Haqida</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="themeToggle" title="Mavzuni almashtirish">🌙</button>
+        
+        <a href="pages/generator.html" class="btn btn-primary btn-sm">Generator</a>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>🎮</span>
+          <span>Mustaqil fan loyihasi • Norasmiy</span>
+        </div>
+        <h1>PUBG SENSITIVITY PRO</h1>
+        <p>Mukammal sezgirligingizni toping. Smart generator, tasdiqlangan pro sozlamalar, qurilmaga mos tavsiyalar.</p>
+        <div class="hero-actions">
+          <a href="pages/generator.html" class="btn btn-primary">🚀 Smart Generator</a>
+          <a href="pages/players.html" class="btn btn-secondary">Pro o'yinchilarni ko'rish</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="number">50+</div>
+            <div class="label">Pro profillar</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">120+</div>
+            <div class="label">Qurilmalar</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">5K+</div>
+            <div class="label">Ulashilgan sozlamalar</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">1</div>
+            <div class="label">Til (O'zbek)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nima uchun PUBG Sensitivity Pro?</h2>
+        <p>Raqobatbardosh o'yinchilar uchun premium vositalar</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:12px;">⚡</div>
+          <h3>Smart Generator</h3>
+          <p class="text-muted">Qurilma, FPS, giroskop, barmoq soni va o'yin uslubiga asoslangan tavsiyalar. Shaffof algoritm, soxta va'dalar yo'q.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:12px;">🏆</div>
+          <h3>Pro o'yinchilar bazasi</h3>
+          <p class="text-muted">Eng yaxshi o'yinchilarning tasdiqlangan sezgirlik profillari. Tasdiqlangan va jamiyat ma'lumotlari aniq belgilangan.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:12px;">📱</div>
+          <h3>Qurilmaga moslashgan</h3>
+          <p class="text-muted">iPhone, Samsung, Xiaomi, POCO, OnePlus, Realme va boshqalar uchun sozlamalar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Players -->
+  <section class="section" style="background:rgba(255,138,0,0.02);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tanlangan Pro o'yinchilar</h2>
+        <p>Namoyish uchun misol profillar. Har doim rasmiy manbalardan tekshiring.</p>
+      </div>
+      <div class="notice">
+        <strong>Muhim:</strong> Bu mustaqil fan loyihasi. Ko'rsatilgan sezgirlik qiymatlari UI namoyishi uchun. Haqiqiy o'yinchi ma'lumotlarini o'ylab topmang. Adminlar faqat ishonchli manbalardan tasdiqlangan qiymatlarni qo'shishi mumkin.
+      </div>
+      <div class="grid grid-3" id="featuredPlayers"></div>
+      <div class="text-center mt-4">
+        <a href="pages/players.html" class="btn btn-secondary">Barcha o'yinchilar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devices -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Qo'llab-quvvatlanadigan qurilmalar</h2>
+        <p>Mashhur telefonlar uchun optimallashtirilgan tavsiyalar</p>
+      </div>
+      <div class="grid grid-4" id="deviceGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="card card-glass text-center" style="padding:48px;">
+        <h2>Mukammal sezgirligingizni topishga tayyormisiz?</h2>
+        <p class="text-muted mt-2 mb-3">Smart generatordan foydalaning — bepul, tez va sizning sozlamangizga mos.</p>
+        <a href="pages/generator.html" class="btn btn-primary">Smart Generatorni ochish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><span>PUBG SENSITIVITY PRO</span></div>
+          <p>Mustaqil norasmiy fan loyihasi. PUBG Mobile yoki KRAFTON bilan bog'liq emas.</p>
+        </div>
+        <div>
+          <h4>Mahsulot</h4>
+          <ul>
+            <li><a href="pages/generator.html">Generator</a></li>
+            <li><a href="pages/players.html">Pro O'yinchilar</a></li>
+            <li><a href="pages/devices.html">Qurilmalar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Jamiyat</h4>
+          <ul>
+            <li><a href="pages/community.html">Jamiyat</a></li>
+            <li><a href="pages/about.html">Haqida</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Admin</h4>
+          <ul>
+            <li><a href="admin.html">Admin panel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PUBG Sensitivity Pro. Barcha huquqlar himoyalangan.</p>
+        <p class="disclaimer">Bu mustaqil, norasmiy fan loyihasi. PUBG Mobile yoki KRAFTON bilan rasmiy aloqani bildirib qo'ymang.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const demoPlayers = [
+      { name: "TeoTemur", country: "🇺🇿 UZ", device: "iPhone 14 Pro", fps: "60", gyro: "Always On", verified: false },
+      { name: "AslamBoy", country: "🇺🇿 UZ", device: "Samsung S23", fps: "90", gyro: "Scope On", verified: false },
+      { name: "DemoPro", country: "🌍 INT", device: "Xiaomi 13", fps: "120", gyro: "Always On", verified: false }
+    ];
+    const devices = [
+      { name: "iPhone", icon: "🍎" },
+      { name: "Samsung", icon: "📱" },
+      { name: "Xiaomi / Redmi", icon: "⚡" },
+      { name: "POCO", icon: "🔥" },
+      { name: "OnePlus", icon: "➕" },
+      { name: "Realme", icon: "🎯" },
+      { name: "Boshqa Android", icon: "🤖" },
+      { name: "iPad", icon: "📲" }
+    ];
+    document.getElementById('featuredPlayers').innerHTML = demoPlayers.map(p => `
+      <div class="card player-card">
+        ${p.verified ? '<span class="verified">Tasdiqlangan</span>' : '<span class="verified" style="background:#F5B942;color:#000">Demo</span>'}
+        <div class="avatar">${p.name[0]}</div>
+        <h3>${p.name}</h3>
+        <div class="meta">${p.country} • ${p.device}</div>
+        <div class="tags">
+          <span class="tag">${p.fps} FPS</span>
+          <span class="tag">${p.gyro}</span>
+        </div>
+        <a href="pages/players.html" class="btn btn-secondary btn-sm mt-2 w-full">Profilni ko'rish</a>
+      </div>
+    `).join('');
+    document.getElementById('deviceGrid').innerHTML = devices.map(d => `
+      <div class="card text-center">
+        <div style="font-size:2.5rem;margin-bottom:8px;">${d.icon}</div>
+        <h4>${d.name}</h4>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

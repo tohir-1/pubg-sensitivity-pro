@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Generator — PUBG SENSITIVITY PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo"><span>PUBG SENSITIVITY PRO</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Bosh sahifa</a></li>
+        <li><a href="generator.html" class="active">Generator</a></li>
+        <li><a href="players.html">Pro O'yinchilar</a></li>
+        <li><a href="devices.html">Qurilmalar</a></li>
+        <li><a href="community.html">Jamiyat</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Smart Sensitivity Generator</h1>
+      <p>Qurilma, FPS, giroskop va o'yin uslubingizga asoslangan shaffof tavsiyalar. Kafolatlangan no-recoil va'dalari yo'q.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="notice">
+        <strong>Ogohlantirish:</strong> Generatsiya qilingan qiymatlar faqat boshlang'ich tavsiyalar. Training Grounds da sinab ko'ring va o'zingizga moslashtiring. Algoritm shaffof va doimiy headshot yoki nol recoil va'da qilmaydi.
+      </div>
+
+      <div class="grid grid-2" style="align-items:start;">
+        <div class="card">
+          <h3 class="mb-3">Sizning sozlamangiz</h3>
+          <div class="form-group">
+            <label>Telefon brendi</label>
+            <select class="form-control" id="brand">
+              <option value="apple">Apple (iPhone)</option>
+              <option value="samsung">Samsung</option>
+              <option value="xiaomi">Xiaomi / Redmi</option>
+              <option value="poco">POCO</option>
+              <option value="oneplus">OnePlus</option>
+              <option value="realme">Realme</option>
+              <option value="other">Boshqa Android</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Telefon modeli (ixtiyoriy)</label>
+            <input type="text" class="form-control" id="model" placeholder="masalan: iPhone 14 Pro / S23 Ultra">
+          </div>
+          <div class="form-group">
+            <label>FPS</label>
+            <select class="form-control" id="fps">
+              <option value="40">40 FPS</option>
+              <option value="60" selected>60 FPS</option>
+              <option value="90">90 FPS</option>
+              <option value="120">120 FPS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Giroskop</label>
+            <select class="form-control" id="gyro">
+              <option value="always">Har doim yoqilgan</option>
+              <option value="scope" selected>Faqat Scope da</option>
+              <option value="off">O'chirilgan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Barmoqlar soni</label>
+            <select class="form-control" id="fingers">
+              <option value="2">2 barmoq (Bosh barmoqlar)</option>
+              <option value="3">3 barmoq</option>
+              <option value="4" selected>4 barmoq (Claw)</option>
+              <option value="5">5 barmoq</option>
+              <option value="6">6 barmoq</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>O'yin uslubi</label>
+            <select class="form-control" id="style">
+              <option value="aggressive">Aggressive (Yaqin masofa)</option>
+              <option value="balanced" selected>Balanced (Muvozanatli)</option>
+              <option value="sniper">Sniper (Uzoq masofa)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Asosiy qurol</label>
+            <select class="form-control" id="weapon">
+              <option value="ar">Assault Rifle (AR)</option>
+              <option value="smg">SMG</option>
+              <option value="dmr">DMR</option>
+              <option value="sniper">Sniper</option>
+              <option value="mixed" selected>Aralash</option>
+            </select>
+          </div>
+          <button class="btn btn-primary w-full" id="generateBtn">Sezgirlikni generatsiya qilish</button>
+        </div>
+
+        <div class="card" id="resultsCard">
+          <h3 class="mb-3">Tavsiya etilgan sozlamalar</h3>
+          <div id="resultsEmpty" class="text-center text-muted" style="padding:40px 0;">
+            <div style="font-size:3rem;margin-bottom:12px;">⚙️</div>
+            <p>Formani to'ldiring va «Generatsiya qilish» tugmasini bosing</p>
+          </div>
+          <div id="resultsContent" class="hidden">
+            <div class="sensitivity-grid" id="sensGrid"></div>
+            <div class="mt-3">
+              <h4 class="mb-2">Scope bo'yicha (Camera)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Scope</th><th>Camera</th><th>ADS</th><th>Gyro</th><th>ADS Gyro</th></tr></thead>
+                  <tbody id="scopeTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mt-3">
+              <p><strong>Tavsiya etilgan layout:</strong> <span id="layoutRec"></span></p>
+              <p class="text-muted mt-1" id="algoNote" style="font-size:0.85rem;"></p>
+            </div>
+            <div class="flex gap-2 mt-3" style="flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="copyBtn">📋 Nusxa olish</button>
+              <button class="btn btn-secondary btn-sm" id="saveBtn">💾 Saqlash</button>
+              <button class="btn btn-secondary btn-sm" id="regenerateBtn">🔄 Qayta generatsiya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 PUBG Sensitivity Pro</p>
+        <p class="disclaimer">Mustaqil norasmiy fan loyihasi. PUBG Mobile yoki KRAFTON bilan bog'liq emas.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/generator.js"></script>
+</body>
+</html>

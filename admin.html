@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — PUBG SENSITIVITY PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-layout { display: flex; min-height: 100vh; }
+    .admin-sidebar {
+      width: 260px; background: var(--card); border-right: 1px solid var(--border);
+      padding: 20px 0; position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 100;
+    }
+    .admin-sidebar .logo { padding: 0 20px 20px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .admin-nav { list-style: none; }
+    .admin-nav a {
+      display: block; padding: 12px 20px; color: var(--text-muted); font-size: 0.9rem; font-weight: 500;
+    }
+    .admin-nav a:hover, .admin-nav a.active { background: rgba(255,138,0,0.1); color: var(--primary); }
+    .admin-main { margin-left: 260px; flex: 1; padding: 24px; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+    .stat-card .num { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .stat-card .lbl { font-size: 0.8rem; color: var(--text-muted); }
+    @media (max-width: 768px) {
+      .admin-sidebar { width: 100%; position: relative; height: auto; }
+      .admin-main { margin-left: 0; }
+      .admin-layout { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div id="adminApp">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="logo"><span>PUBG SENSITIVITY PRO</span></div>
+        <ul class="admin-nav">
+          <li><a href="#" class="active" data-section="dashboard">Dashboard</a></li>
+          <li><a href="#" data-section="players">Pro O'yinchilar</a></li>
+          <li><a href="#" data-section="devices">Qurilmalar</a></li>
+          <li><a href="#" data-section="settings">Sezgirlik profillari</a></li>
+          <li><a href="#" data-section="layouts">Control Layouts</a></li>
+          <li><a href="#" data-section="community">Jamiyat</a></li>
+          <li><a href="index.html">← Saytga qaytish</a></li>
+        </ul>
+      </aside>
+      <main class="admin-main">
+        <div id="section-dashboard">
+          <div class="admin-header"><h1>Dashboard</h1></div>
+          <div class="stat-cards" id="statCards"></div>
+          <div class="card">
+            <h3 class="mb-2">Tezkor amallar</h3>
+            <div class="flex gap-2" style="flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="showSection('players')">O'yinchilarni boshqarish</button>
+              <button class="btn btn-secondary btn-sm" onclick="showSection('devices')">Qurilmalarni boshqarish</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-players" class="hidden">
+          <div class="admin-header">
+            <h1>Pro O'yinchilar</h1>
+            <button class="btn btn-primary" id="addPlayerBtn">+ O'yinchi qo'shish</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ism</th><th>Qurilma</th><th>FPS</th><th>Holat</th><th>Yangilangan</th><th>Amallar</th></tr>
+              </thead>
+              <tbody id="playersTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="section-devices" class="hidden">
+          <div class="admin-header">
+            <h1>Qurilmalar</h1>
+            <button class="btn btn-primary" id="addDeviceBtn">+ Qurilma qo'shish</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nomi</th><th>Brend</th><th>Refresh</th><th>FPS</th><th>Amallar</th></tr>
+              </thead>
+              <tbody id="devicesTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="section-settings" class="hidden">
+          <div class="admin-header"><h1>Sezgirlik profillari</h1></div>
+          <p class="text-muted">Saqlangan sozlamalar (localStorage).</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Camera</th><th>ADS</th><th>Gyro</th><th>Yaratilgan</th><th>Amallar</th></tr></thead>
+              <tbody id="settingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="section-layouts" class="hidden">
+          <div class="admin-header"><h1>Control Layouts</h1></div>
+          <p class="text-muted">Layout boshqaruvi — demo rejim.</p>
+        </div>
+        <div id="section-community" class="hidden">
+          <div class="admin-header"><h1>Jamiyat postlari</h1></div>
+          <p class="text-muted">Jamiyat moderatsiyasi — demo rejim.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Player Form Modal -->
+  <div class="modal-overlay" id="playerFormModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 id="playerFormTitle">O'yinchi qo'shish</h3>
+        <button class="modal-close" onclick="closePlayerForm()">&times;</button>
+      </div>
+      <form id="playerForm">
+        <input type="hidden" id="playerId">
+        <div class="form-group"><label>Ism *</label><input class="form-control" id="pName" required></div>
+        <div class="grid grid-2">
+          <div class="form-group"><label>Davlat</label><input class="form-control" id="pCountry"></div>
+          <div class="form-group"><label>Qurilma</label><input class="form-control" id="pDevice"></div>
+          <div class="form-group"><label>FPS</label><select class="form-control" id="pFps"><option>40</option><option selected>60</option><option>90</option><option>120</option></select></div>
+          <div class="form-group"><label>Giroskop</label><select class="form-control" id="pGyro"><option>Always On</option><option>Scope On</option><option>Off</option></select></div>
+          <div class="form-group"><label>Barmoqlar</label><select class="form-control" id="pFingers"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+          <div class="form-group"><label>Layout</label><input class="form-control" id="pLayout" placeholder="4-finger claw"></div>
+        </div>
+        <div class="form-group"><label>Manba / Izoh</label><input class="form-control" id="pSource"></div>
+        <div class="form-group">
+          <label><input type="checkbox" id="pVerified"> Tasdiqlangan deb belgilash</label>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+          <button type="button" class="btn btn-secondary" onclick="closePlayerForm()">Bekor qilish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    // Login o'chirilgan — to'g'ridan-to'g'ri ochiladi
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderDashboard === 'function') renderDashboard();
+      if (typeof renderPlayersTable === 'function') renderPlayersTable();
+      if (typeof renderDevicesTable === 'function') renderDevicesTable();
+      if (typeof renderSettingsTable === 'function') renderSettingsTable();
+    });
+  </script>
+</body>
+</html>

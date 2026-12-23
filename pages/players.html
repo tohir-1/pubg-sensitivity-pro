@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro O'yinchilar — PUBG SENSITIVITY PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo"><span>PUBG SENSITIVITY PRO</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Bosh sahifa</a></li>
+        <li><a href="generator.html">Generator</a></li>
+        <li><a href="players.html" class="active">Pro O'yinchilar</a></li>
+        <li><a href="devices.html">Qurilmalar</a></li>
+        <li><a href="community.html">Jamiyat</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Pro O'yinchilar sozlamalari</h1>
+      <p>O'yinchilar sezgirlik profillari bazasi. Faqat ishonchli manbalardan tasdiqlangan ma'lumotlar.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="notice">
+        <strong>Muhim:</strong> Demo profillar — namoyish uchun. Haqiqiy sezgirlik qiymatlari faqat ishonchli manbalardan olinadi. Admin panel orqali qo'shish/tahrirlash mumkin.
+      </div>
+      <div class="flex justify-between items-center mb-3" style="flex-wrap:wrap;gap:12px;">
+        <input type="text" class="form-control" id="searchPlayers" placeholder="O'yinchilarni qidirish..." style="max-width:300px;">
+        <select class="form-control" id="filterVerified" style="max-width:180px;">
+          <option value="all">Barchasi</option>
+          <option value="verified">Faqat tasdiqlangan</option>
+          <option value="demo">Demo / Tasdiqlanmagan</option>
+        </select>
+      </div>
+      <div class="grid grid-3" id="playersGrid"></div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="playerModal">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 id="modalName">O'yinchi</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 PUBG Sensitivity Pro</p>
+        <p class="disclaimer">Mustaqil norasmiy fan loyihasi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function renderPlayers() {
+      let players = PSP.get('players', []);
+      const q = (document.getElementById('searchPlayers')?.value || '').toLowerCase();
+      const filter = document.getElementById('filterVerified')?.value || 'all';
+      if (q) players = players.filter(p => p.name.toLowerCase().includes(q) || (p.device||'').toLowerCase().includes(q));
+      if (filter === 'verified') players = players.filter(p => p.verified);
+      if (filter === 'demo') players = players.filter(p => !p.verified);
+
+      document.getElementById('playersGrid').innerHTML = players.length ? players.map(p => `
+        <div class="card player-card">
+          <span class="verified" style="background:${p.verified ? 'var(--success)' : '#F5B942'};color:${p.verified ? '#fff' : '#000'}">${p.verified ? 'Tasdiqlangan' : 'Demo'}</span>
+          <div class="avatar">${p.name[0]}</div>
+          <h3>${p.name}</h3>
+          <div class="meta">${p.country || ''} • ${p.device || ''}</div>
+          <div class="tags">
+            <span class="tag">${p.fps || '?'} FPS</span>
+            <span class="tag">${p.gyro || ''}</span>
+            <span class="tag">${p.fingers || '?'}F</span>
+          </div>
+          <button class="btn btn-secondary btn-sm mt-2 w-full" onclick='showPlayer(${JSON.stringify(p).replace(/'/g,"&#39;")})'>Batafsil</button>
+        </div>
+      `).join('') : '<p class="text-muted text-center">O\'yinchilar topilmadi. Admin panel orqali qo\'shing.</p>';
+    }
+    function showPlayer(p) {
+      document.getElementById('modalName').textContent = p.name;
+      document.getElementById('modalBody').innerHTML = `
+        <p class="text-muted mb-2">${p.note || ''}</p>
+        <div class="grid grid-2 mb-3">
+          <div><strong>Qurilma:</strong> ${p.device||'—'}</div>
+          <div><strong>FPS:</strong> ${p.fps||'—'}</div>
+          <div><strong>Giroskop:</strong> ${p.gyro||'—'}</div>
+          <div><strong>Barmoqlar:</strong> ${p.fingers||'—'}</div>
+          <div><strong>Layout:</strong> ${p.layout||'—'}</div>
+          <div><strong>Manba:</strong> ${p.source||'—'}</div>
+          <div><strong>Yangilangan:</strong> ${p.updated||'—'}</div>
+          <div><strong>Holat:</strong> <span class="badge ${p.verified?'badge-success':'badge-warning'}">${p.verified?'Tasdiqlangan':'Tasdiqlanmagan / Demo'}</span></div>
+        </div>
+        <h4 class="mb-2">Camera Sensitivity</h4>
+        <div class="table-wrap mb-3">
+          <table>
+            <thead><tr><th>Scope</th><th>Camera</th><th>ADS</th><th>Gyro</th><th>ADS Gyro</th></tr></thead>
+            <tbody>
+              ${['noScope','redDot','x2','x3','x4','x6','x8'].map(s => `
+                <tr>
+                  <td>${s}</td>
+                  <td>${p.camera?.[s] ?? '—'}</td>
+                  <td>${p.ads?.[s] ?? '—'}</td>
+                  <td>${p.gyroSens?.[s] ?? '—'}</td>
+                  <td>${p.adsGyro?.[s] ?? '—'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('playerModal').classList.add('active');
+    }
+    function closeModal() { document.getElementById('playerModal').classList.remove('active'); }
+    document.getElementById('searchPlayers')?.addEventListener('input', renderPlayers);
+    document.getElementById('filterVerified')?.addEventListener('change', renderPlayers);
+    document.getElementById('playerModal')?.addEventListener('click', e => { if (e.target.id === 'playerModal') closeModal(); });
+    renderPlayers();
+  </script>
+</body>
+</html>
